@@ -49,6 +49,10 @@ app.use(helmet({
 }));
 app.use(requestLogger);
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
+
 // Security Middlewares
 app.use(sessionManager.tokenBlacklistCheck); // Check for blacklisted tokens
 app.use(csrfProtection.csrfToken); // Add CSRF token to responses
