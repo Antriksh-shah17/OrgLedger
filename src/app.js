@@ -121,9 +121,10 @@ mongoose.connect(secretManager.getDatabaseURI())
 
     await createDefaultAdmin();
 
-    app.listen(process.env.PORT, () => {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
       logger.info("Server started", {
-        port: process.env.PORT
+        PORT
       });
     });
   })
