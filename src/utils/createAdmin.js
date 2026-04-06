@@ -1,11 +1,12 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
+import { logger } from "../config/logger.js";
 
 export const createDefaultAdmin = async () => {
   const adminExists = await User.findOne({ role: "admin" });
 
   if (!adminExists) {
-    const hashedPassword = await bcrypt.hash("admin123", 10);
+    const hashedPassword = await bcrypt.hash("Admin@123", 10);
 
     await User.create({
       name: "Admin",
@@ -14,8 +15,8 @@ export const createDefaultAdmin = async () => {
       role: "admin"
     });
 
-    console.log("✅ Default admin created");
+    logger.info("Default admin created");
   } else {
-    console.log("ℹ️ Admin already exists");
+    logger.info("Default admin already exists");
   }
 };

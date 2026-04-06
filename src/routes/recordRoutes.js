@@ -159,7 +159,7 @@ router.delete(
 router.get(
   "/",
   auth,
-  authorize("admin", "analyst"),
+  authorize("admin", "analyst", "viewer"),
   recordController.getAll
 );
 

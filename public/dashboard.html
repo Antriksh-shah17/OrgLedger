@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community/styles/ag-grid.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community/styles/ag-theme-quartz.css" />
+    <link rel="stylesheet" href="/ui/css/app.css" />
+  </head>
+  <body class="dashboard-page">
+    <header class="topbar">
+      <div>
+        <h1>OrgLedger</h1>
+        <p class="muted">Admin transaction management and user operations</p>
+      </div>
+      <div class="topbar-right">
+        <span id="user-meta" class="pill"></span>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="cards">
+        <article class="stat">
+          <p>Income</p>
+          <h2 id="income-value">-</h2>
+        </article>
+        <article class="stat">
+          <p>Expense</p>
+          <h2 id="expense-value">-</h2>
+        </article>
+        <article class="stat">
+          <p>Net</p>
+          <h2 id="net-value">-</h2>
+        </article>
+      </section>
+
+      <section id="create-panel" class="panel stack-md hidden">
+        <h3>Add Transaction</h3>
+        <form id="create-form" class="row-wrap">
+          <label class="field compact">
+            <span>Amount</span>
+            <input id="amount" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label class="field compact">
+            <span>Type</span>
+            <select id="record-type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Category</span>
+            <input id="record-category" type="text" required />
+          </label>
+          <label class="field compact wide">
+            <span>Notes</span>
+            <input id="record-notes" type="text" />
+          </label>
+          <button type="submit">Create</button>
+        </form>
+      </section>
+
+      <section id="create-user-panel" class="panel stack-md hidden">
+        <h3>Create User</h3>
+        <form id="create-user-form" class="row-wrap">
+          <label class="field compact">
+            <span>Name</span>
+            <input id="user-name" type="text" minlength="3" required />
+          </label>
+          <label class="field compact">
+            <span>Email</span>
+            <input id="user-email" type="email" required />
+          </label>
+          <label class="field compact">
+            <span>Password</span>
+            <input id="user-password" type="password" minlength="6" required />
+          </label>
+          <label class="field compact">
+            <span>Role</span>
+            <select id="user-role" required>
+              <option value="viewer">Viewer</option>
+              <option value="analyst">Analyst</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit">Create User</button>
+        </form>
+      </section>
+
+      <section class="panel stack-md">
+        <div class="row-wrap">
+          <label class="field compact">
+            <span>Search</span>
+            <input id="search" type="text" placeholder="category / notes" />
+          </label>
+          <label class="field compact">
+            <span>Type</span>
+            <select id="type-filter">
+              <option value="">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Category</span>
+            <input id="category-filter" type="text" placeholder="e.g. Rent" />
+          </label>
+          <label class="field compact">
+            <span>Start</span>
+            <input id="start-date" type="date" />
+          </label>
+          <label class="field compact">
+            <span>End</span>
+            <input id="end-date" type="date" />
+          </label>
+          <label class="field compact">
+            <span>Sort By</span>
+            <select id="sort-by">
+              <option value="createdAt">Date Created</option>
+              <option value="date">Transaction Date</option>
+              <option value="amount">Amount</option>
+              <option value="category">Category</option>
+              <option value="type">Type</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Order</span>
+            <select id="sort-order">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Page Size</span>
+            <select id="limit">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+          <button id="apply-filter-btn" type="button">Apply</button>
+        </div>
+
+        <div id="transaction-grid" class="ag-theme-quartz grid-shell"></div>
+
+        <div class="row-between">
+          <p id="grid-meta" class="muted">Loading...</p>
+          <div class="row-wrap">
+            <button id="prev-btn" class="ghost-btn" type="button">Prev</button>
+            <button id="next-btn" class="ghost-btn" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="panel stack-md">
+        <h3>📊 Analytics</h3>
+        <div class="charts-grid three-column">
+          <div class="chart-container compact">
+            <h4>Income vs Expense</h4>
+            <canvas id="summary-chart"></canvas>
+          </div>
+          <div class="chart-container compact">
+            <h4>Category Breakdown</h4>
+            <canvas id="category-chart"></canvas>
+          </div>
+          <div class="chart-container compact">
+            <h4>Recent Activity</h4>
+            <p style="color: var(--muted); text-align: center; margin-top: 40px; font-size: 13px;">View detailed trends below ↓</p>
+          </div>
+          <div class="chart-container full-width">
+            <h4>📈 Monthly Trends</h4>
+            <canvas id="trends-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <p id="dashboard-message" class="message" aria-live="polite"></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@34.2.0/dist/ag-grid-community.min.js"></script>
+    <script type="module" src="/ui/js/dashboard.js"></script>
+  </body>
+</html>

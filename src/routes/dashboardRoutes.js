@@ -1,7 +1,6 @@
 import express from "express";
 import * as dashboardController from "../controllers/dashboardController.js";
 import { auth } from "../middlewares/authMiddleware.js";
-import { authorize } from "../middlewares/roleMiddleware.js";
 
 const router = express.Router();
 
@@ -27,7 +26,6 @@ const router = express.Router();
 router.get(
   "/summary",
   auth,
-  authorize("admin", "analyst"),
   dashboardController.summary
 );
 
@@ -46,7 +44,6 @@ router.get(
 router.get(
   "/category",
   auth,
-  authorize("admin", "analyst"),
   dashboardController.category
 );
 
@@ -65,7 +62,6 @@ router.get(
 router.get(
   "/trends",
   auth,
-  authorize("admin", "analyst"),
   dashboardController.trends
 );
 
@@ -84,7 +80,6 @@ router.get(
 router.get(
   "/recent",
   auth,
-  authorize("admin", "analyst"),
   dashboardController.recent
 );
 

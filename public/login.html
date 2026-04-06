@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/ui/css/app.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-card">
+        <h1>Finance Control</h1>
+        <p class="muted">Sign in to manage transactions.</p>
+
+        <form id="login-form" class="stack-lg">
+          <label class="field">
+            <span>Email</span>
+            <input id="email" type="email" autocomplete="email" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+
+          <button id="login-btn" type="submit">Login</button>
+        </form>
+
+        <!-- Demo Credentials Section -->
+        <div class="demo-section stack-md">
+          <p class="demo-label">📋 Demo Accounts (for testing):</p>
+          <div class="credentials-grid">
+            <button type="button" class="credential-card" data-email="admin@test.com" data-password="Admin@123">
+              <div class="role-badge admin">Admin</div>
+              <p class="email">admin@test.com</p>
+              <p class="password">Password: Admin@123</p>
+            </button>
+            <button type="button" class="credential-card" data-email="analyst@test.com" data-password="Analyst@123">
+              <div class="role-badge analyst">Analyst</div>
+              <p class="email">analyst@test.com</p>
+              <p class="password">Password: Analyst@123</p>
+            </button>
+            <button type="button" class="credential-card" data-email="viewer@test.com" data-password="Viewer@123">
+              <div class="role-badge viewer">Viewer</div>
+              <p class="email">viewer@test.com</p>
+              <p class="password">Password: Viewer@123</p>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-message" class="message" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/ui/js/login.js"></script>
+  </body>
+</html>
